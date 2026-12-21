@@ -631,9 +631,10 @@ export class Hud {
     this.btnBreak = { x: this.btnAttack.x - R, y: this.btnAttack.y, r: 26 * u, id: 'break' };
 
     // === 底部：快捷栏 8 格（与动作区保持 12u 间距） ===
+    // v4.4 由 40u/4u 收到 36u/3u：8 格总宽少 39u，只有 1 把武器时底部空黑区明显变小
     const slotCount = 8;
-    const gap = 4 * u;
-    const s = 40 * u;
+    const gap = 3 * u;
+    const s = 36 * u;
     const total = slotCount * s + (slotCount - 1) * gap;
     const breakLeft = this.btnBreak.x - this.btnBreak.r;
     const x0 = breakLeft - 12 * u - total;
@@ -3713,12 +3714,14 @@ export class Hud {
         size: 7 * u, color: '#FFF3C4', align: 'center', stroke: 'rgba(0,0,0,0.7)', strokeWidth: 2,
       });
     } else if (m.cd > 0) {
-      p.text(`${m.cd.toFixed(1)}`, b.x, b.y + 11.5 * u, {
+      // v4.4 数字挪到圆钮上方：右下角是广告 ▶ 徽标，两个符号原来叠在一起
+      p.text(`${m.cd.toFixed(1)}`, b.x, b.y - 10.5 * u, {
         size: 7.5 * u, color: '#FFFFFF', align: 'center', stroke: 'rgba(0,0,0,0.7)', strokeWidth: 2,
       });
     } else if (m.charge < 100 && m.charges <= 0) {
-      p.text(`${Math.floor(m.charge)}%`, b.x, b.y + 11.5 * u, {
-        size: 6.5 * u, color: 'rgba(255,255,255,0.72)', align: 'center',
+      p.text(`${Math.floor(m.charge)}%`, b.x, b.y - 10.5 * u, {
+        size: 6.5 * u, color: 'rgba(255,255,255,0.8)', align: 'center',
+        stroke: 'rgba(0,0,0,0.6)', strokeWidth: 2,
       });
     }
 
@@ -3799,14 +3802,15 @@ export class Hud {
     p.rect(x - s * 0.20, y + s * 0.22, s * 0.40, s * 0.05, bright ? 'rgba(24,255,255,0.55)' : 'rgba(120,144,156,0.5)');
   }
 
-  /** 机甲进行中的顶部能量条：斜切六边形舱体 + 扫描流光，更紧凑（168u 宽）；最后 5 秒转橙红脉冲 */
+  /** 机甲进行中的顶部能量条：斜切六边形舱体 + 扫描流光；最后 5 秒转橙红脉冲 */
   private drawMechBar(d: HudData): void {
     const m = d.mech;
     if (!m || m.active <= 0 || d.state !== 'playing') return;
     const p = this.p;
     const u = this.u;
-    const w = 168 * u;
-    const h = 15 * u;
+    // v4.4 收窄到 118u：原来 168u 横在准星正上方，被误读成「进度条/指引条」还挡视野
+    const w = 118 * u;
+    const h = 13 * u;
     const x = (d.w - w) / 2;
     const y = 74 * u + this.safeTop;
     const cx = d.w / 2;
@@ -3874,10 +3878,10 @@ export class Hud {
       size: 4.6 * u, color: low ? '#FFAB91' : '#80DEEA', align: 'left',
     });
 
-    // 两侧延伸短线：像驾驶舱 HUD 的收束框
+    // 两侧延伸短线：像驾驶舱 HUD 的收束框（收窄后同步缩短，别把视觉宽度又拉回去）
     const barLine = low ? 'rgba(255,138,101,0.5)' : 'rgba(77,208,225,0.42)';
-    p.rect(x - 26 * u, cy - 0.6 * u, 18 * u, 1.2 * u, barLine);
-    p.rect(x + w + 8 * u, cy - 0.6 * u, 18 * u, 1.2 * u, barLine);
+    p.rect(x - 16 * u, cy - 0.6 * u, 10 * u, 1.2 * u, barLine);
+    p.rect(x + w + 6 * u, cy - 0.6 * u, 10 * u, 1.2 * u, barLine);
 
     // 最后 5 秒：整体红色呼吸光晕
     if (low) p.circle(cx, cy, h * 0.62, `rgba(255,112,67,${(0.10 * blink).toFixed(2)})`);
@@ -3974,12 +3978,14 @@ export class Hud {
         size: 6.6 * u, color: '#FFF8E1', align: 'center', stroke: 'rgba(0,0,0,0.7)', strokeWidth: 2,
       });
     } else if (w.cd > 0) {
-      p.text(`${w.cd.toFixed(1)}`, b.x, b.y + 11 * u, {
+      p.text(`${w.cd.toFixed(1)}`, b.x, b.y - 10 * u, {
         size: 7 * u, color: '#FFFFFF', align: 'center', stroke: 'rgba(0,0,0,0.7)', strokeWidth: 2,
       });
     } else if (w.charge < 100 && w.charges <= 0) {
-      p.text(`${Math.floor(w.charge)}%`, b.x, b.y + 11 * u, {
-        size: 6.2 * u, color: 'rgba(255,255,255,0.72)', align: 'center',
+      // 同样挪到上方，给右下角广告徽标让位
+      p.text(`${Math.floor(w.charge)}%`, b.x, b.y - 10 * u, {
+        size: 6.2 * u, color: 'rgba(255,255,255,0.8)', align: 'center',
+        stroke: 'rgba(0,0,0,0.6)', strokeWidth: 2,
       });
     }
     // 已有广告次数徽标
