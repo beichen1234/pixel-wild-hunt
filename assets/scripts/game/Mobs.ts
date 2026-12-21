@@ -2028,6 +2028,12 @@ export class Mob {
     if (dz !== 0 && !this.collides(world, pos.x, pos.y, pos.z + dz)) pos.z += dz;
   }
 
+  /** v4.4 卡死检测：累计「有目标却几乎没位移」的时长 / 采样点 / 抢救次数 */
+  stallT = 0;
+  stallX = 0;
+  stallZ = 0;
+  stallN = 0;
+
   update(dt: number, world: World, px: number, py: number, pz: number, playerAlive: boolean): void {
     if (!this.alive) return;
     this.attackCd -= dt;
@@ -2401,6 +2407,8 @@ export class MobField {
       if (split && (i & 1) !== this.parity) continue;
       mob.update(split ? dt * 2 : dt, this.world, px, py, pz, playerAlive);
       mob.faceBar(camX, camZ);
+      // v4.4 斗兽场卡怪兜底（见 keepMoving），仅玩家在斗兽场内生效
+      this.keepMoving(mob, split ? dt * 2 : dt, px, pz);
     }
     this.separate(px, pz, camX, camZ);
     // 死亡动画：整体前倾倒 0.25s 后回收
@@ -2547,6 +2555,44 @@ export class MobField {
       if (mob.def.hostile && !mob.def.worldBoss && mob.alive && isInArena(mob.x, mob.z)) n++;
     }
     return n;
+  }
+
+  /**
+   * v4.4 斗兽场卡怪兜底：10 秒内位移不足 1.2m 视为卡住。
+   * 第一次卡住清速度重新寻路，第二次仍卡住就直接放到玩家周围 7~10m 的空地上，
+   * 避免「一只怪卡在墙里 → 整波永远清不掉 → 到点判负」。
+   * 只在玩家身处斗兽场时生效，寻宝世界的领地怪（会主动回巢）不受影响。
+   */
+  private keepMoving(mob: Mob, dt: number, px: number, pz: number): void {
+    if (!mob.alive || !mob.def.hostile || mob.def.worldBoss || !isInArena(px, pz)) return;
+    const dx = px - mob.x;
+    const dz = pz - mob.z;
+    const d2 = dx * dx + dz * dz;
+    // 已经在玩家身边（攻击环内）不算卡住
+    if (d2 < 20) { mob.stallT = 0; mob.stallN = 0; return; }
+    const mx = mob.x - mob.stallX;
+    const mz = mob.z - mob.stallZ;
+    if (mx * mx + mz * mz > 1.44) {
+      mob.stallT = 0;
+      mob.stallX = mob.x;
+      mob.stallZ = mob.z;
+      mob.stallN = 0;
+      return;
+    }
+    mob.stallT += dt;
+    if (mob.stallT < 8) return;
+    mob.stallT = 0;
+    mob.stallN++;
+    mob.vel.set(0, 0, 0);
+    if (mob.stallN < 2) return;
+    // 连续两次卡住：挪到玩家附近，落地后继续追击
+    const a = Math.random() * Math.PI * 2;
+    const r = 7 + Math.random() * 3;
+    const tx = px + Math.cos(a) * r;
+    const tz = pz + Math.sin(a) * r;
+    const gy = this.world.findGroundY(tx, tz);
+    if (gy > 0) mob.node.setPosition(tx, gy + 0.8, tz);
+    mob.stallN = 0;
   }
 
   /** 场上被动动物总数 */

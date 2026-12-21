@@ -680,6 +680,8 @@ export class GameRoot extends Component {
   /** 本局存活时长（秒）/ 本波击杀数 / 本波结算浮层 */
   private runT = 0;
   private waveKills = 0;
+  /** v4.4 本波怪物总数：清场判定改用「本波击杀数达到总数」，不再依赖场上存活数 */
+  private waveTotal = 0;
   private waveSettleT = 0;
   private waveSettle = { wave: 0, kills: 0, used: 0, prev: 0 };
   /** v4.0 上一波清场耗时（秒），用于结算浮层对比 */
@@ -2777,6 +2779,7 @@ export class GameRoot extends Component {
     // 波次横幅直接报出本波敌人数量，玩家一眼知道要打多少只
     // （spawnQueue 要先算好，横幅才能引用到本波的真实数量）
     this.spawnQueue = this.composeWave(n);
+    this.waveTotal = this.spawnQueue.length;
     this.banner = `第 ${n} / 100 波 · 敌人 ${this.spawnQueue.length} 只`;
     this.bannerSub = '';
     this.bannerT = 2.4;
@@ -3002,6 +3005,17 @@ export class GameRoot extends Component {
     console.log('[ARENA] enterArena start world=' + !!this.world + ' player=' + !!this.player);
     if (this.mode === 'arena') return;
     this.mode = 'arena';
+    // v4.4 进场先清场：寻宝世界的怪物不带走。
+    // 之前不清：它们会留在 2800m 外，却被波次统计与清场判定算进去（「剩 N」永远清不完、到点必判负），
+    // 而且每帧还在跑 AI 白耗性能。
+    this.mobs.clear();
+    this.spawnQueue.length = 0;
+    this.waveKills = 0;
+    this.waveTotal = 0;
+    this.waveActive = false;
+    this.betweenT = 0;
+    this.freeT = 0;
+    this.timeLeft = 0;
     this.safeT = 0; // 斗兽场不受新手保护影响
     this.retX = this.player.pos.x;
     this.retY = this.player.pos.y;
@@ -3331,6 +3345,9 @@ export class GameRoot extends Component {
   private waveCleared(): void {
     this.playSfx('sfx_win');
     this.waveActive = false;
+    // v4.4 兜底：按击杀数判定通关时可能还有卡住的残留怪，直接清掉，
+    // 否则它们会在 5 秒整备期继续偷袭玩家
+    if (this.mobs.countHostile() > 0) this.mobs.clear();
     const used = Math.max(1, Math.round(this.timeMax - this.timeLeft));
     this.banner = `第 ${this.wave} 波 · 通关！`;
     this.bannerSub = `用时 ${used}s · 击杀 ${this.kills} · 剩余 ${Math.ceil(this.hp)} 生命`;
@@ -3801,7 +3818,11 @@ export class GameRoot extends Component {
     let diff = want - this.player.yaw;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
-    if (Math.abs(diff) > 0.55) return;
+    if (Math.abs(diff) > 0.55) {
+      // v4.4 贴身 2.6m 内不限角度：怪绕到背后贴着站，站着不动也能挥到，
+      // 否则「怪贴脸却打不中」会让整波卡死到超时
+      if (bestD > 2.6 * 2.6) return;
+    }
     this.player.yaw = want;
   }
 
@@ -6853,7 +6874,10 @@ export class GameRoot extends Component {
       }
     } else if (this.mode === 'arena' && this.waveActive) {
       if (!this.waveNoTimer) this.timeLeft -= d;
-      if (this.mobs.countHostile() === 0) {
+      // v4.4 清场判定双保险：场上没怪，或本波怪物已全部刷出且击杀数达标
+      // （后者专治「一只怪卡在墙外/远处不动 → 整波永远清不掉 → 到点判负」）
+      const allKilled = this.spawnQueue.length === 0 && this.waveKills >= this.waveTotal;
+      if (this.mobs.countHostile() === 0 || allKilled) {
         this.waveCleared();
       } else if (!this.waveNoTimer && this.timeLeft <= 0) {
         this.timeLeft = 0;
