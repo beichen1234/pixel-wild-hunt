@@ -1,0 +1,123 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "9fa9e861-a11e-46e3-82e8-0a39ec218320",
+  "files": [],
+  "subMetas": {
+    "ee12a": {
+      "importer": "gltf-mesh",
+      "uuid": "9fa9e861-a11e-46e3-82e8-0a39ec218320@ee12a",
+      "displayName": "",
+      "id": "ee12a",
+      "name": "Cube.11839.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 300
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "9fa9e861-a11e-46e3-82e8-0a39ec218320@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/subpkg_models/kaykit/knight_texture.png"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b38d3": {
+      "importer": "gltf-material",
+      "uuid": "9fa9e861-a11e-46e3-82e8-0a39ec218320@b38d3",
+      "displayName": "",
+      "id": "b38d3",
+      "name": "knight_texture.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dc094": {
+      "importer": "gltf-scene",
+      "uuid": "9fa9e861-a11e-46e3-82e8-0a39ec218320@dc094",
+      "displayName": "",
+      "id": "dc094",
+      "name": "sword_1handed.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "knight_texture",
+        "uri": "db://assets/subpkg_models/kaykit/knight_texture.png"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "9fa9e861-a11e-46e3-82e8-0a39ec218320@ee12a"
+      ],
+      "skeletons": [],
+      "textures": [
+        "9fa9e861-a11e-46e3-82e8-0a39ec218320@e39f7"
+      ],
+      "materials": [
+        "9fa9e861-a11e-46e3-82e8-0a39ec218320@b38d3"
+      ],
+      "scenes": [
+        "9fa9e861-a11e-46e3-82e8-0a39ec218320@dc094"
+      ]
+    }
+  }
+}

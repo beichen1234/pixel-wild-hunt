@@ -1,0 +1,123 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "b386161f-5dca-429e-acc8-f0bf8e8e6aa2",
+  "files": [],
+  "subMetas": {
+    "c9186": {
+      "importer": "gltf-mesh",
+      "uuid": "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@c9186",
+      "displayName": "",
+      "id": "c9186",
+      "name": "Cylinder.031.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 172
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/subpkg_models/kaykit/rogue_texture.png"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dd405": {
+      "importer": "gltf-material",
+      "uuid": "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@dd405",
+      "displayName": "",
+      "id": "dd405",
+      "name": "rogue_texture.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0f5e4": {
+      "importer": "gltf-scene",
+      "uuid": "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@0f5e4",
+      "displayName": "",
+      "id": "0f5e4",
+      "name": "dagger.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "rogue_texture",
+        "uri": "db://assets/subpkg_models/kaykit/rogue_texture.png"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@c9186"
+      ],
+      "skeletons": [],
+      "textures": [
+        "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@e39f7"
+      ],
+      "materials": [
+        "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@dd405"
+      ],
+      "scenes": [
+        "b386161f-5dca-429e-acc8-f0bf8e8e6aa2@0f5e4"
+      ]
+    }
+  }
+}

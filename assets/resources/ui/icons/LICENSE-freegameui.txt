@@ -1,0 +1,41 @@
+freegameui.net — Free Game UI Assets
+=====================================
+
+All icons in this folder are from https://freegameui.net
+
+License: CC0 1.0 Universal (Public Domain)
+  - Commercial use: allowed
+  - Attribution: not required
+  - Modification: allowed
+
+Source: https://freegameui.net
+Downloads via: npx freegameui download <name> --format png
+
+Files and their original asset names:
+  coin.png      = coin-gold-embossed
+  sword.png     = ic_item_sword-iron_01
+  trophy.png    = ic_achievement_trophy-silver-cup
+  quest.png     = ic_achievement_quest_01
+  calendar.png  = ic_shop_daily-reward_01
+  chest.png     = ic_item_treasure-chest_02
+  robot.png     = ic_system_robot
+  skull.png     = ic_achievement_hardcore_01
+  gift.png      = ic_shop_gift_01
+  heart.png     = ic_shop_heart-refill-plus
+  helmet.png    = ic_item_helmet_01
+  armor.png     = ic_item_armor_01
+  ring.png      = ic_item_gem-ruby
+  tool.png      = ic_item_hammer_01
+  fire.png      = ic_status_burn
+  ice.png       = ic_item_gem-amethyst_01
+  lightning.png = ic_achievement_rank-challenger
+  music.png     = ic_media_playlist-stack
+  bag.png       = ic_system_inventory-grid_01
+  pause.png     = ic_media_pause_01
+  map.png       = ic_system_compass_01
+  close.png     = ic_system_close-circle_01
+  potion.png    = ic_item_potion-faceted-vial
+  key.png       = ic_item_key-master_01
+  bell.png      = ic_system_notification-ring
+  scroll.png    = ic_item_parchment
+  eye.png       = ic_social_spectator-eye

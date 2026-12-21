@@ -1,0 +1,10 @@
+﻿
+private.*.key
+library/
+temp/
+profiles/
+.creator/
+mobface_backup_1920/
+# 构建产物不入库（web-mobile / wechatgame 都由 build.ps1 生成）
+build/
+*.log
