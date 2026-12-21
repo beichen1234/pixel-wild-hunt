@@ -1744,8 +1744,12 @@ export class GameRoot extends Component {
       return;
     }
     if (hit && hit.startsWith('ultAd')) {
+      // 技能已就绪时，点在徽标上也算放技能（徽标只是叠在圆键边上的小角标）
+      const idx = parseInt(hit.slice(5), 10);
+      const st = this.ults[idx];
+      if (st && (st.charge >= 100 || st.charges > 0)) { this.castUlt(idx); return; }
       // 技能键右下角广告徽标：看完解锁该技能 3 次
-      this.openAd('ult', () => this.grantUltCharges(parseInt(hit.slice(5), 10)));
+      this.openAd('ult', () => this.grantUltCharges(idx));
       return;
     }
     if (hit && hit.startsWith('ult')) {
@@ -2130,9 +2134,11 @@ export class GameRoot extends Component {
     } else if (hit === 'mech') {
       this.onMechClick();
     } else if (hit.startsWith('ultAd')) {
-      // 大招广告：看完 +3 次释放
+      // 大招广告：技能就绪时优先释放，只有未就绪才拉广告
+      const idx = parseInt(hit.slice(5), 10);
+      const st = this.ults[idx];
+      if (st && (st.charge >= 100 || st.charges > 0)) { this.castUlt(idx); return; }
       if (this.state === 'playing' && this.overlay === 'none') {
-        const idx = parseInt(hit.slice(5), 10);
         this.openAd('ult', () => this.grantUltCharges(idx));
       }
     } else if (hit.startsWith('ult')) {

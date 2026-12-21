@@ -932,7 +932,7 @@ export class Hud {
         const ay = a.y + a.h / 2;
         const adx = x - ax;
         const ady = y - ay;
-        if (adx * adx + ady * ady <= (a.w * 0.5) * (a.w * 0.5)) return a.id;
+        if (adx * adx + ady * ady <= (a.w * 0.42) * (a.w * 0.42)) return a.id;
       }
       const b = this.wingBtn;
       const dx = x - b.x;
@@ -949,7 +949,7 @@ export class Hud {
         const ay = a.y + a.h / 2;
         const adx = x - ax;
         const ady = y - ay;
-        if (adx * adx + ady * ady <= (a.w * 0.5) * (a.w * 0.5)) return a.id;
+        if (adx * adx + ady * ady <= (a.w * 0.42) * (a.w * 0.42)) return a.id;
       }
       const b = this.mechBtn;
       const dx = x - b.x;
@@ -994,8 +994,8 @@ export class Hud {
         const ay = a.y + a.h / 2;
         const adx = x - ax;
         const ady = y - ay;
-        // 徽标绘制半径就是 0.5w，命中半径与绘制保持一致，避免点到按钮外也弹广告
-        if (adx * adx + ady * ady <= (a.w * 0.5) * (a.w * 0.5)) return a.id;
+        // 徽标绘制半径就是 0.42w，命中半径与之对齐：圆键主体留给「放技能」，不再被广告抢走
+        if (adx * adx + ady * ady <= (a.w * 0.42) * (a.w * 0.42)) return a.id;
       }
       const dx = x - b.x;
       const dy = y - b.y;
@@ -1765,12 +1765,12 @@ export class Hud {
         const ax = a.x + a.w / 2;
         const ay = a.y + a.h / 2;
         const hot = 0.5 + 0.5 * Math.sin(d.time * 3 + i);
-        const rr = a.w * 0.5;
+        const rr = a.w * 0.42;
         this.p.circle(ax, ay + 1.5 * u, rr, 'rgba(0,0,0,0.35)');
-        this.p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.26 + 0.14 * hot).toFixed(3)})`);
-        this.p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.9)', 1);
-        this.p.text('▶', ax + 0.6 * u, ay + 0.8 * u, {
-          size: 7.5 * u, color: '#FFF3C4', align: 'center',
+        this.p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.24 + 0.12 * hot).toFixed(3)})`);
+        this.p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.85)', 1);
+        this.p.text('▶', ax + 0.5 * u, ay + 0.7 * u, {
+          size: 7 * u, color: '#FFF3C4', align: 'center',
         });
       }
     }
@@ -3524,16 +3524,8 @@ export class Hud {
       p.circle(s.x, s.y, 2.2 * u * a + 0.4 * u, a > 0.5 ? '#FFF59D' : '#FFD54F', a);
     }
     // +N 飘字
-    for (let i = this.coinPops.length - 1; i >= 0; i--) {
-      const c = this.coinPops[i];
-      c.t -= dt;
-      if (c.t <= 0) { this.coinPops.splice(i, 1); continue; }
-      const a = Math.min(1, c.t / 0.25);
-      p.text(c.text, r.x + r.w + 8 * u, cy - (1 - c.t / c.ttl) * 16 * u, {
-        size: 12 * u, color: '#FFE082', align: 'left', alpha: a,
-        stroke: '#3E2A00', strokeWidth: 3 * u,
-      });
-    }
+    // 「+N」飘字已移除：面板右半区已有「本局 +N」，原飘字还会压到称号徽章上
+    this.coinPops.length = 0;
   }
 
   /** 金币图标：优先使用 freegameui PNG 图标；未就绪时回退矢量绘制 */
@@ -3568,7 +3560,6 @@ export class Hud {
         t: ttl, ttl,
       });
     }
-    this.coinPops.push({ text: `+${gain}`, t: 0.8, ttl: 0.8 });
   }
 
   /** 拾取的金币从屏幕位置沿抛物线飞向金币面板 */
@@ -3749,12 +3740,13 @@ export class Hud {
       const ax = a.x + a.w / 2;
       const ay = a.y + a.h / 2;
       const hot = 0.5 + 0.5 * Math.sin(d.time * 3 + 1);
-      const rr = a.w * 0.5;
+      // 徽标收小到 0.42：原来和圆钮半径几乎一样，一大片黄色盖住技能键
+      const rr = a.w * 0.42;
       p.circle(ax, ay + 1.5 * u, rr, 'rgba(0,0,0,0.35)');
-      p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.26 + 0.14 * hot).toFixed(3)})`);
-      p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.9)', 1);
-      p.text('▶', ax + 0.6 * u, ay + 0.8 * u, {
-        size: 7.5 * u, color: '#FFF3C4', align: 'center',
+      p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.24 + 0.12 * hot).toFixed(3)})`);
+      p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.85)', 1);
+      p.text('▶', ax + 0.5 * u, ay + 0.7 * u, {
+        size: 7 * u, color: '#FFF3C4', align: 'center',
       });
     }
   }
@@ -4013,10 +4005,10 @@ export class Hud {
       const ax = a.x + a.w / 2;
       const ay = a.y + a.h / 2;
       const hot = 0.5 + 0.5 * Math.sin(d.time * 3 + 0.6);
-      const rr = a.w * 0.5;
+      const rr = a.w * 0.42;
       p.circle(ax, ay + 1.2 * u, rr, 'rgba(0,0,0,0.35)');
-      p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.26 + 0.14 * hot).toFixed(3)})`);
-      p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.9)', 1);
+      p.circle(ax, ay, rr, `rgba(255, 193, 7, ${(0.24 + 0.12 * hot).toFixed(3)})`);
+      p.circleStroke(ax, ay, rr, 'rgba(255, 213, 79, 0.85)', 1);
       p.text('▶', ax + 0.5 * u, ay + 0.7 * u, { size: 6.6 * u, color: '#FFF3C4', align: 'center' });
     }
   }
@@ -5358,15 +5350,17 @@ export class Hud {
     // 性能面板（左 150~208u）打开时整体让到面板下方，两条信息互不覆盖
     // 斗兽场里左上还有「召唤分身」条（70~100u），消息整体再下移一档，避免第一行压在按钮上
     const arenaSummon = !modal && d.mode === 'arena' && d.state === 'playing' && d.overlay === 'none';
-    let y = (modal ? 96 : d.perfOn ? 214 : (arenaSummon ? 110 : 96)) * u + this.safeTop + 11 * u;
+    // 斗兽场开场横幅（H*0.30，约 110~130u）显示时消息再让一档，长文案不会横穿横幅
+    const arenaBase = arenaSummon ? (d.bannerAlpha > 0.01 ? 138 : 110) : 96;
+    let y = (modal ? 96 : d.perfOn ? 214 : arenaBase) * u + this.safeTop + 11 * u;
     // 队列上限已固定 4 条（pushToast 同步），直接画全部；4 行 26u 共 104u，不会顶到消耗品栏
     for (const t of d.toasts) {
       const fade = Math.max(0, Math.min(1, t.fade === undefined ? 1 : t.fade));
       if (t.alpha <= 0.01 || fade <= 0.01) continue;
       const a = Math.min(1, t.alpha) * fade;
       this.p.setAlpha(a);
-      const msg = t.msg.length > 20 ? t.msg.slice(0, 19) + '…' : t.msg;
-      const w = Math.max(96 * u, Math.min(206 * u, msg.length * 9.4 * u + 24 * u));
+      const msg = t.msg.length > 26 ? t.msg.slice(0, 25) + '…' : t.msg;
+      const w = Math.max(96 * u, Math.min(250 * u, msg.length * 9.4 * u + 26 * u));
       // 新条从左向右滑入 8u，入场更“活”，也不容易被误认为常驻文字
       const slide = (1 - fade) * -8 * this.u;
       const bx = modal ? this.W / 2 - w / 2 : left + slide;
@@ -5730,7 +5724,7 @@ export class Hud {
     this.deadRestartBtn = { x: rx, y: hy, w: rw, h: 38 * u, id: 'restart' };
     this.p.fillRR(rx, hy, rw, 38 * u, 10 * u, 'rgba(255, 255, 255, 0.10)');
     this.p.strokeRR(rx, hy, rw, 38 * u, 10 * u, 'rgba(255, 255, 255, 0.18)', 1);
-    this.p.text('从头再来（第 1 波）', W / 2, hy + 19 * u, {
+    this.p.text('重新挑战 · 第 1 波', W / 2, hy + 19 * u, {
       size: 13 * u, color: 'rgba(255,255,255,0.88)', align: 'center',
     });
 
@@ -5806,7 +5800,7 @@ export class Hud {
     const rx = W / 2 - rw / 2;
     const ry = py + (rs ? 126 : 84) * u;
     this.failRetryBtn = { x: rx, y: ry, w: rw, h: 44 * u, id: 'retryWave' };
-    this.panelButton(this.failRetryBtn, '重新挑战 · 从头开始', GREEN);
+    this.panelButton(this.failRetryBtn, '重新挑战 · 第 1 波', GREEN);
 
     const hy = ry + 56 * u;
     this.failHomeBtn = { x: rx, y: hy, w: rw, h: 36 * u, id: 'failHome' };
@@ -6293,14 +6287,14 @@ export class Hud {
       // 名字 / 状态 / 攻击力三层纵向分开：原来「？？？」和「未解锁」压在同一位置，看不清
       if (owned) {
         this.p.text(wp.name, cx + wcw / 2, cy + wch * 0.58, {
-          size: 7 * u, color: TIER_COLORS[wp.tier], align: 'center',
+          size: 7.5 * u, color: TIER_COLORS[wp.tier], align: 'center',
         });
         this.p.text(`攻${wp.dmg}`, cx + wcw / 2, cy + wch * 0.82, {
           size: 6.5 * u, color: 'rgba(255,255,255,0.5)', align: 'center', regular: true,
         });
       } else {
         this.p.text('未解锁', cx + wcw / 2, cy + wch * 0.60, {
-          size: 7 * u, color: 'rgba(255,255,255,0.34)', align: 'center',
+          size: 7.5 * u, color: 'rgba(255,255,255,0.34)', align: 'center',
         });
         this.p.text(`攻${wp.dmg}`, cx + wcw / 2, cy + wch * 0.84, {
           size: 6.5 * u, color: 'rgba(255,255,255,0.2)', align: 'center', regular: true,
