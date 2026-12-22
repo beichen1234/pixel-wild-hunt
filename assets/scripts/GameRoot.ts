@@ -1,5 +1,5 @@
 /**
- * 像素荒野寻宝 · Cocos Creator 3.8 入口
+ * 百变寻宝 · Cocos Creator 3.8 入口
  *
  * 由「4jsvoxel.js (Three.js) + jsnoise.js」的原版源码移植而来：
  *  - Simplex/FBM 噪声生成地形（与原版参数一致）
@@ -837,7 +837,7 @@ export class GameRoot extends Component {
     initGameClub();
     // 微信分享：开启右上角菜单的转发与朋友圈，并注册动态分享卡片
     initShare(() => ({
-      title: `像素荒野寻宝｜已推进到第 ${Math.max(1, this.wave)} 波，击杀 ${this.kills}，来挑战巨龙与泰坦`,
+      title: `百变寻宝｜已推进到第 ${Math.max(1, this.wave)} 波，击杀 ${this.kills}，来挑战巨龙与泰坦`,
       query: 'from=share',
     }));
     // 预热激励 / 插屏 / 原生模板广告，降低首次点击与菜单展示的等待
@@ -4567,7 +4567,7 @@ export class GameRoot extends Component {
   /** 分享面板：主动转发给好友 */
   private doShareFriend(): void {
     const ok = shareToFriend({
-      title: `像素荒野寻宝｜已推进到第 ${Math.max(1, this.wave)} 波，击杀 ${this.kills}，来挑战巨龙与泰坦`,
+      title: `百变寻宝｜已推进到第 ${Math.max(1, this.wave)} 波，击杀 ${this.kills}，来挑战巨龙与泰坦`,
     });
     if (!ok) this.pushToast('当前环境不支持转发，请在微信中运行', '#FFB74D');
     else this.onShareReward();
@@ -4582,14 +4582,14 @@ export class GameRoot extends Component {
   private doSaveSharePoster(): void {
     this.pushToast('正在生成分享海报…', '#7FE3FF');
     saveSharePoster({
-      title: '像素荒野寻宝',
+      title: '百变寻宝',
       subtitle: '方块世界 · 挑战巨龙与泰坦',
       lines: [
         { label: '当前波次', value: String(Math.max(1, this.wave)) },
         { label: '累计击杀', value: String(this.kills) },
         { label: '背包武器', value: `${this.backpack.filter(Boolean).length} 把` },
       ],
-      footer: '微信搜索「像素荒野寻宝」立即开玩',
+      footer: '微信搜索「百变寻宝」立即开玩',
     }).then((result) => {
       if (result === 'saved') {
         this.pushToast('分享海报已保存到相册', '#8FDD6A');

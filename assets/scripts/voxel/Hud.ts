@@ -1302,7 +1302,7 @@ export class Hud {
     this.p.vGrad(0, H * 0.15, W, H * 0.7, ['rgba(20, 60, 48, 0)', 'rgba(30, 96, 74, 0.45)', 'rgba(20, 60, 48, 0)'], 14);
 
     this.p.glow(W / 2, H * 0.34, 86 * u, PINK, 0.28);
-    this.p.text('像素荒野寻宝', W / 2, H * 0.32, {
+    this.p.text('百变寻宝', W / 2, H * 0.32, {
       size: 27 * u, color: WHITE, align: 'center', stroke: 'rgba(0, 0, 0, 0.35)', strokeWidth: 5,
     });
     this.p.text('P I X E L   W I L D E R N E S S', W / 2, H * 0.32 + 26 * u, {
@@ -1360,7 +1360,7 @@ export class Hud {
     this.miniCube(W * 0.5, H * 0.86, 22 * u, '#FDD835');
     this.p.setAlpha(1);
 
-    this.p.text('像素荒野寻宝', W / 2, H * 0.29, {
+    this.p.text('百变寻宝', W / 2, H * 0.29, {
       size: 33 * u, color: WHITE, align: 'center', stroke: 'rgba(0, 0, 0, 0.40)', strokeWidth: 6,
     });
     this.p.text('波 次 打 怪 · 装 备 掉 落', W / 2, H * 0.29 + 30 * u, {

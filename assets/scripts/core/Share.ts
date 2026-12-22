@@ -30,7 +30,7 @@ function currentInfo(): ShareInfo {
       }
     } catch (e) { /* 忽略，回落到默认文案 */ }
   }
-  return lastInfo || { title: '像素荒野寻宝｜方块世界挑战巨龙与泰坦', query: 'from=share' };
+  return lastInfo || { title: '百变寻宝｜方块世界挑战巨龙与泰坦', query: 'from=share' };
 }
 
 /** 开启右上角菜单的「转发」「分享到朋友圈」，并注册自定义分享卡片 */

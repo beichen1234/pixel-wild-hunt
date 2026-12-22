@@ -14,7 +14,7 @@
       "highPerformanceMode": false
     }
   },
-  "name": "cocos-dogcat",
+  "name": "百变寻宝",
   "server": "",
   "engineModulesConfigKey": "defaultConfig",
   "buildPath": "project://build",
